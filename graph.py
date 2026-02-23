@@ -12,7 +12,8 @@ from uuid import uuid4
 import json
 from dotenv import load_dotenv
 import sqlite3
-from deeplake.core.tensor_link import update_shape
+
+# from deeplake.core.tensor_link import update_shape
 
 from google.genai.documents import Documents
 from langchain.agents import AgentState
@@ -198,7 +199,7 @@ async def generate_chat_responses(message: str, checkpoint_id: Optional[str] = N
             }
         }
         # Continue existing conversation
-        events = graph.astream_events(
+        events = chat_app.astream_events(
             {"messages": [HumanMessage(content=message)]},
             version="v2",
             config=config
